@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        div.buttons {
+            margin-top: 20px;
+        }
+
+        button {
+            display: inline-block;
+        }
+    </style>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+</head>
+
+<body>
+
+    <input class="range" type="range" min="0" max="10" value="5" step="1" />
+    <label for="" id="shownumber"></label>
+    <div class="buttons">
+        <button class="down">DOWN</button>
+        <button class="up">UP</button>
+    </div>
+</body>
+<script>
+    $(function () {
+        $('button').click(function (e) {
+            e.preventDefault();
+            var currValue = $('.range').val();
+            if ($(this).hasClass('up') && currValue < 10) {
+                currValue++;
+            } else if ($(this).hasClass('down') && currValue > 0) {
+                currValue--;
+            }
+            $("#shownumber").text(currValue);
+            $('.range').val(currValue);
+        });
+    });
+
+</script>
+
+</html>

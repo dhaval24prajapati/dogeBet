@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/rangeslider.js/2.3.0/rangeslider.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!--
+  rangeslider.js example
+  
+  https://github.com/andreruffert/rangeslider.js
+  by André Ruffert - @andreruffert
+-->
+
+    <div class="range">
+        <div class="range-num">
+            <ul>
+                <li>0<span></span></li>
+                <li>25<span></span></li>
+                <li>50 <span></span></li>
+                <li>75 <span></span></li>
+                <li>100 <span></span></li>
+            </ul>
+        </div>
+        <input type="range" id="js-amount-range" value="0" min="0" max="100">
+        <input type="number" id="js-amount-input" value="0" min="0" max="100"></input>
+        <div class="static-tooltip">
+            <span>50</span>
+        </div>
+        <span>.00 $</span>
+    </div>
+</body>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/rangeslider.js/2.3.0/rangeslider.min.js"></script>
+<script>
+    var $rangeslider = $('#js-amount-range');
+    var $amount = $('#js-amount-input');
+
+    var $toolrange = $("#tool-range");
+
+    $(document).ready(function () {
+        $(".rangeslider__handle").append(`<div class="output-range"><input type="number" name="vasude" id="tool-range" value="0" min="0" max="100"></input></div>`);
+    });
+
+    $rangeslider
+        .rangeslider({
+            polyfill: false
+        })
+        .on('input', function () {
+            $amount[0].value = this.value;
+            $("body").find("#tool-range").val(this.value);
+        });
+
+    $amount.on('input', function () {
+        $rangeslider.val(this.value).change();
+    });
+    $(document).ready(function () {
+        $(".rangeslider__handle").on('click', function () {
+            $(".range").toggleClass("open-tooltip");
+        });
+    });
+</script>
+
+</html>
